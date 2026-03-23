@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GlobalLingo - Learn 50 Languages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {font-family: Arial; background: #f4f6f9; margin: 0;}
+header {background: #4CAF50; color: white; padding: 20px; text-align: center; font-size: 28px;}
+.container {padding: 20px;}
+.card {background: white; padding: 20px; margin: 10px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);}
+button {padding: 10px 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;}
+.progress {height: 20px; background: #ddd; border-radius: 10px; overflow: hidden;}
+.progress-bar {height: 100%; width: 0%; background: #4CAF50;}
+</style>
+</head>
+
+<body>
+
+<header>
+GlobalLingo — Learn 50 Languages
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Select Language</h2>
+<select id="language">
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+<option>Arabic</option>
+<option>Japanese</option>
+<option>Chinese</option>
+<option>Korean</option>
+<option>Russian</option>
+<option>Portuguese</option>
+<option>Italian</option>
+</select>
+<br><br>
+<button onclick="startLesson()">Start Lesson</button>
+</div>
+
+<div class="card">
+<h2>Lesson</h2>
+<p id="word">Click start to begin learning</p>
+<button onclick="hearWord()">Hear Pronunciation</button>
+</div>
+
+<div class="card">
+<h2>Quiz</h2>
+<p>What is "Hello" in Spanish?</p>
+<button onclick="correct()">Hola</button>
+<button onclick="wrong()">Adios</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Progress</h2>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+let progress = 0;
+
+function startLesson() {
+document.getElementById("word").innerHTML = "Hello = Hola";
+}
+
+function hearWord() {
+let speech = new SpeechSynthesisUtterance("Hola");
+speech.lang = "es-ES";
+speechSynthesis.speak(speech);
+}
+
+function correct() {
+document.getElementById("result").innerHTML = "Correct!";
+progress += 10;
+updateProgress();
+}
+
+function wrong() {
+document.getElementById("result").innerHTML = "Try again";
+}
+
+function updateProgress() {
+document.getElementById("progressBar").style.width = progress + "%";
+}
+</script>
+
+</body>
+</html>
